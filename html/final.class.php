@@ -136,11 +136,11 @@ class final_rest
  * 
  * public static function addLog ($level, $systemPrompt, $userPrompt, $chatResponse, $inputTokens, $outputTokens) 
  */
-  public static function addLog ($userprompt, $chatresponse) {
+  public static function addLog ($inputdata, $outputdata) {
 	try {
-		EXEC_SQL("insert into log (inputData, OutputData) values (?,?)", $userprompt, $chatresponse);
+		EXEC_SQL("insert into log (inputData, OutputData) values (?,?)", $inputdata, $outputdata);
 		$retData["status"]=0;
-		$retData["message"]="insert of '$userprompt' and '$chatresponse' accepted";
+		$retData["message"]="insert of '$inputdata' and '$outputdata' accepted";
 	} catch (Exception $e) {
 		$retData["status"]=1;
 		$retData["message"]=$e->getMessage();
