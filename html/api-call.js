@@ -20,47 +20,46 @@ $(document).ready(function () {
         alert("Error retrieving levels.");
     });
 
-    // On the "Ask AI" button click
     $('#submitPrompt').click(function () {
         console.log("Button clicked");
-
+    
         const userPrompt = $('#userPrompt').val();
         const selectedLevel = $('#levelSelect').val();
         const selectedLevelText = $('#levelSelect option:selected').text();
-
+    
         if (!userPrompt) {
             alert("Please enter a question.");
             return;
         }
-
+    
         if (selectedLevel === "Select Level") {
             alert("Please select an expertise level.");
             return;
         }
-
+    
         console.log("User prompt:", userPrompt);
-        console.log("Expertise level:", selectedLevelText)
-
-        // Show the "Loading..." text
+        console.log("Expertise level:", selectedLevelText);
+    
         $('#aiResponse').text("Loading...");
-
-        // Customize the system prompt based on the selected expertise level
+    
         let systemPrompt;
         switch (selectedLevelText) {
             case "Little to no experience coding":
-                systemPrompt = "Explain this as if the question was for a beginning computer science student.";
+                systemPrompt = "Explain this as if the question was for a beginning computer science student. DO NOT give any code examples";
                 break;
             case "Moderately good at coding":
-                systemPrompt = "Explain this with a moderate level of detail, assuming some prior knowledge.";
+                systemPrompt = "Explain this with a moderate level of detail, assuming some prior knowledge. DO NOT give any code examples.";
                 break;
             case "Experienced coder":
-                systemPrompt = "Explain this in depth, assuming advanced knowledge in computer science.";
+                systemPrompt = "Explain this in depth, assuming advanced knowledge in computer science. DO NOT give any code examples.";
                 break;
             default:
-                systemPrompt = "Provide a detailed explanation.";
+                systemPrompt = "Provide a detailed explanation. DO NOT give any code examples.";
                 break;
         }
 
+        console.log("System Prompt: ", systemPrompt);
+    
         $.ajax({
             url: "https://ceclnx01.cec.miamioh.edu/~johnsok9/cse383/final/index.php/chatgpt",
             method: "POST",
@@ -75,8 +74,26 @@ $(document).ready(function () {
         .done(function (response) {
             const aiResponse = response.result?.message?.choices?.[0]?.message?.content;
             console.log("AJAX success:", response);
+    
             if (aiResponse) {
                 $('#aiResponse').text(aiResponse);
+    
+                // Add log to database
+                $.ajax({
+                    url: "http://172.17.15.30/final.php/addLog",
+                    method: "POST",
+                    data: {
+                        inputdata: userPrompt,
+                        outputdata: aiResponse
+                    },
+                    dataType: "json"
+                })
+                .done(function (logResponse) {
+                    console.log("Log added:", logResponse);
+                })
+                .fail(function (jqXHR, textStatus, errorThrown) {
+                    console.error("Failed to add log:", textStatus, errorThrown);
+                });
             } else {
                 $('#aiResponse').text("No response received from the server.");
             }
@@ -85,6 +102,6 @@ $(document).ready(function () {
             console.error("AJAX error:", textStatus, errorThrown);
             $('#aiResponse').text("An error occurred. Please try again later.");
         });
-        
     });
+    
 });
