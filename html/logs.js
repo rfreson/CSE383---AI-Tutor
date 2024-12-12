@@ -18,13 +18,37 @@ $(document).ready(function () {
             dataType: "json"
         })
         .done(function (data) {
+            console.log("API Response:", data);
+
             const logsTableBody = $('#logsTable tbody');
             logsTableBody.empty();
 
             if (data.result && data.result.length > 0) {
                 data.result.forEach(log => {
-                    const inputData = JSON.parse(log.inputData);
-                    const outputData = JSON.parse(log.outputData);
+                    let inputData = log.inputData;
+                    let outputData = log.outputData;
+
+                    try {
+                        inputData = JSON.parse(log.inputData);
+                    } catch (e) {
+                        console.warn("inputData is not valid JSON:", log.inputData);
+                        inputData = {
+                            user_prompt: log.inputData,
+                            system_prompt: "N/A",
+                            input_tokens: "N/A"
+                        };
+                    }
+
+                    try {
+                        outputData = JSON.parse(log.OutputData);
+                    } catch (e) {
+                        console.warn("outputData is not valid JSON:", log.OutputData);
+                        outputData = {
+                            ai_response: log.OutputData,
+                            output_tokens: "N/A",
+                            total_tokens: "N/A"
+                        };
+                    }
 
                     logsTableBody.append(`
                         <tr>

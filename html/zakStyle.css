@@ -22,7 +22,7 @@ font-size: 28px;
 
 p, li {
 font-family: "Noto Sans", sans-serif;
-font-size: 18px;
+
 }
 
 ul {
@@ -30,7 +30,7 @@ list-style-type: none;
 }
 
 nav {
-    background-color: #3d5c3d
+    background-color: #3d5c3d;
 }
 
 .nav-link, .navbar-brand {

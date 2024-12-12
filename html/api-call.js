@@ -81,10 +81,7 @@ $(document).ready(function () {
     
             if (aiResponse) {
                 $('#aiResponse').text(aiResponse);
-                console.log("userPrompt:", userPrompt);
-                console.log("systemPrompt:", systemPrompt);
-                console.log("inputTokens:", inputTokens);
-
+                
                 // Add log to database
                 const inputData = JSON.stringify({
                     user_prompt: userPrompt,
