@@ -62,6 +62,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_GET['action'] === 'getLog') {
         $stmt->execute([$data, $numrecords]);
         $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+        foreach($logs as $log) {
+            $log['inputData'] = json_decode($log['inputData'], true);
+            $log['outputData'] = json.decode($log['outputData'], true);
+        }
+
         echo json_encode(["status" => 0, "result" => $logs]);
     } catch (Exception $e) {
         echo json_encode(["status" => 1, "errorMessage" => $e->getMessage()]);

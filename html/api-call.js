@@ -73,18 +73,40 @@ $(document).ready(function () {
         })
         .done(function (response) {
             const aiResponse = response.result?.message?.choices?.[0]?.message?.content;
+            const outputTokens = response.result?.message?.usage?.completion_tokens;
+            const inputTokens = response.result?.message?.usage?.prompt_tokens;
+            const totalTokens = response.result?.message?.usage?.total_tokens;
+
             console.log("AJAX success:", response);
     
             if (aiResponse) {
                 $('#aiResponse').text(aiResponse);
-    
+                console.log("userPrompt:", userPrompt);
+                console.log("systemPrompt:", systemPrompt);
+                console.log("inputTokens:", inputTokens);
+
                 // Add log to database
+                const inputData = JSON.stringify({
+                    user_prompt: userPrompt,
+                    system_prompt: systemPrompt,
+                    input_tokens: inputTokens
+                })
+
+                const outputData = JSON.stringify({
+                    ai_response: aiResponse,
+                    output_tokens: outputTokens,
+                    total_tokens: totalTokens
+                })
+
+                console.log("Input Data:", inputData);
+                console.log("Output Data:", outputData);
+
                 $.ajax({
                     url: "http://172.17.15.30/final.php/addLog",
                     method: "POST",
                     data: {
-                        inputdata: userPrompt,
-                        outputdata: aiResponse
+                        inputdata: inputData,
+                        outputdata: outputData
                     },
                     dataType: "json"
                 })

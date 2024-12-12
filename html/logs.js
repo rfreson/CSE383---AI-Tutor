@@ -23,11 +23,18 @@ $(document).ready(function () {
 
             if (data.result && data.result.length > 0) {
                 data.result.forEach(log => {
+                    const inputData = JSON.parse(log.inputData);
+                    const outputData = JSON.parse(log.outputData);
+
                     logsTableBody.append(`
                         <tr>
                             <td>${log.Timestamp}</td>
-                            <td>${log.inputData}</td>
-                            <td>${log.OutputData}</td>
+                            <td>${inputData.user_prompt}</td>
+                            <td>${inputData.system_prompt}</td>
+                            <td>${outputData.ai_response}</td>
+                            <td>${inputData.input_tokens}</td>
+                            <td>${outputData.output_tokens}</td>
+                            <td>${outputData.total_tokens}</td>
                         </tr>
                     `);
                 });

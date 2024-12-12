@@ -1,0 +1,19 @@
+#ravinav {
+    background-color: rgb(186, 87, 0);;
+}
+
+.nav-link, .navbar-brand {
+    color: white !important;
+}
+
+.navbar-toggler {
+    background-color: white;
+}
+
+.nav-link:hover {
+    text-decoration: underline;
+}
+
+#aboutMe {
+    background-color: rgb(232, 143, 65);
+}

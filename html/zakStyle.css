@@ -1,0 +1,48 @@
+a {
+color: green; 
+}
+
+a:hover {
+color: darkgreen;
+}
+
+h1 {
+font-family: "Gloria Hallelujah", serif;
+}
+
+h2 {
+font-family: "Nanum Gothic Coding", monospace;
+font-size: 38px;
+}
+
+h4 {
+font-family: "Roboto Condensed", sans-serif;
+font-size: 28px;
+}
+
+p, li {
+font-family: "Noto Sans", sans-serif;
+font-size: 18px;
+}
+
+ul {
+list-style-type: none;
+}
+
+nav {
+    background-color: #3d5c3d
+}
+
+.nav-link, .navbar-brand {
+    color: white !important;
+}
+
+header {
+    background-color: #7ab37a;
+}
+
+footer {
+    background-color: #3d5c3d;
+    color: white;
+    text-align: center;
+}
